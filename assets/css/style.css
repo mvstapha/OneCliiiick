@@ -1,0 +1,199 @@
+body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      /* darker + richer base */
+      background: radial-gradient(#1e1b4b, #0f172a 10%, #020617);
+      position: relative;
+    }
+
+    /* soft glowing blobs */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+
+
+
+    .login-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      margin: 2rem;
+
+      /* NOT pure white anymore */
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+
+      border-radius: 18px;
+      padding: 1.5rem 2rem;
+
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+
+      transition: 0.3s ease;
+    }
+
+    .login-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: #f8fafc;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+
+      background: rgba(255,255,255,0.06) !important;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #f8fafc;
+
+      transition: 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-control:focus {
+      background: rgba(255,255,255,0.1) !important;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99,102,241,0.25);
+      color: #fff;
+    }
+
+    .form-check-label {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+    }
+
+    .small-link {
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+
+    .small-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.03);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 0;
+      color: #94a3b8;
+      font-size: 0.8rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .divider:not(:empty)::before {
+      margin-right: .75em;
+    }
+
+    .divider:not(:empty)::after {
+      margin-left: .75em;
+    }
+
+    .social-btn {
+      border-radius: 12px;
+      padding: 0.6rem;
+      font-size: 0.9rem;
+      display: block;
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #e2e8f0;
+
+      transition: 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-2px);
+    }
+
+input.form-control.input-error,
+input.form-control.input-error:focus {
+  border: 1px solid rgba(255, 0, 0, 0.8) !important;
+
+}
+
+.passwordRules{
+  color: rgba(255, 255, 255, 0.726);
+  font-weight: 200;
+  font-size: 10px;
+}
+.toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.toggle-btn:hover {
+  color: #f8fafc;
+}
+.form-control {
+  padding-right: 2.5rem;
+}
+
+input.form-control.input-success,
+input.form-control.input-success:focus {
+  border: 1px solid rgba(17, 209, 0, 0.8) !important;
+
+}
+
+

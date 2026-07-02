@@ -1,0 +1,255 @@
+/* ── register.css ── brand colors, existing card layout ── */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --ink: #0e0e0e;
+  --ink2: #3a3a3a;
+  --ink3: #888;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e4dc;
+  --accent: #5046e4;
+  --accent2: #e8f542;
+  --accent3: #ff4d2e;
+  --radius: 4px;
+  --rad-lg: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Figtree', sans-serif;
+  background: var(--paper2);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+/* subtle noise/grid texture on background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, var(--paper3) 39px, var(--paper3) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, var(--paper3) 39px, var(--paper3) 40px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── CARD ── */
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  margin: 2rem;
+  background: var(--paper);
+  border: 1px solid var(--paper3);
+  border-radius: var(--rad-lg);
+  padding: 2rem 2.25rem 1.75rem;
+  box-shadow: 0 4px 6px rgba(14,14,14,0.04), 0 12px 32px rgba(14,14,14,0.07);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px rgba(14,14,14,0.06), 0 20px 48px rgba(14,14,14,0.1);
+}
+
+/* ── HEADER ── */
+.title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-align: left;
+  margin-bottom: 2px;
+}
+
+.subtitle {
+  font-size: 0.82rem;
+  color: var(--ink3);
+  font-weight: 300;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+/* ── FORM SPACING ── */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mb-3 { margin-bottom: 0 !important; }
+.row.g-2 { --bs-gutter-x: 0.5rem; }
+
+/* ── INPUTS ── */
+.form-control {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: var(--radius);
+  border: 1px solid var(--paper3);
+  background: var(--paper2) !important;
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  color: var(--ink) !important;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  box-shadow: none !important;
+}
+
+.form-control::placeholder {
+  color: var(--ink3);
+  font-weight: 300;
+}
+
+.form-control:focus {
+  border-color: var(--accent) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(80, 70, 228, 0.1) !important;
+  color: var(--ink) !important;
+}
+
+/* ── PASSWORD TOGGLE ── */
+.position-relative { position: relative; }
+
+.toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--ink3);
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+  transition: color 0.15s;
+}
+
+.toggle-btn:hover { color: var(--ink); }
+
+/* ── PASSWORD RULES ── */
+.passwordRules {
+  font-size: 10px;
+  color: var(--ink3);
+  font-weight: 300;
+  line-height: 1.5;
+  margin: -4px 0 0;
+}
+
+#strengthText {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  min-height: 16px;
+}
+
+/* ── SUBMIT BUTTON ── */
+.btn-primary {
+  font-family: 'Syne', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  padding: 12px !important;
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--ink) !important;
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary:focus {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  color: var(--ink3);
+  font-size: 11px;
+  margin: 2px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--paper3);
+}
+
+.divider:not(:empty)::before { margin-right: 0.6em; }
+.divider:not(:empty)::after  { margin-left: 0.6em; }
+
+/* ── ALERT / ERROR ── */
+.alertMsg {
+  font-size: 12px;
+  color: var(--accent3);
+  font-weight: 500;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 77, 46, 0.2);
+  background: rgba(255, 77, 46, 0.05);
+  text-align: center;
+}
+
+#psswdNotMatch {
+  font-size: 12px;
+  color: var(--accent3);
+  font-weight: 500;
+  min-height: 16px;
+}
+
+/* ── FOOTER TEXT ── */
+.text-center { text-align: center !important; }
+
+.small-link {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.small-link:hover { opacity: 0.65; }
+
+/* ── VALIDATION STATES ── */
+input.form-control.input-error,
+input.form-control.input-error:focus {
+  border-color: var(--accent3) !important;
+  box-shadow: 0 0 0 3px rgba(255, 77, 46, 0.1) !important;
+}
+
+input.form-control.input-success,
+input.form-control.input-success:focus {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.08) !important;
+}
+
+/* text under card */
+p[style*="color:#cbd5e1"] {
+  color: var(--ink3) !important;
+  font-size: 0.82rem;
+}
